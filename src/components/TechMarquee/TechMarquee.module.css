@@ -1,0 +1,12 @@
+.marquee { position: relative; overflow: hidden; border-block: 1px solid var(--line); padding-block: 1.35rem; background: var(--surface); }
+.track { display: flex; gap: 3rem; width: max-content; animation: marquee 85s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.item { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--ink-muted); font-weight: 500; font-size: 1rem; letter-spacing: -0.01em; white-space: nowrap; transition: color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out); }
+.item:hover { color: var(--ink); transform: translateY(-2px); }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.7; transition: opacity var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
+.item:hover .dot { opacity: 1; box-shadow: 0 0 10px var(--accent); }
+.marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 10%; z-index: 2; pointer-events: none; }
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.marquee::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none !important; } }

@@ -1,0 +1,78 @@
+.grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+
+/* identity card */
+.idcard {
+  --rx: 0deg; --ry: 0deg;
+  position: sticky; top: 6.5rem;
+  border-radius: var(--r-lg); overflow: hidden;
+  background: var(--bg-1); border: 1px solid var(--line);
+  box-shadow: var(--shadow-3);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), border-color var(--dur-3) var(--ease-out);
+}
+.idcard:hover { border-color: var(--accent-a20); box-shadow: 0 40px 90px -30px var(--accent-a40); }
+.idcard.isVisible {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), border-color var(--dur-3) var(--ease-out), opacity 0.75s var(--ease-out);
+}
+.idcardHead { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+.on { color: var(--accent); display: inline-flex; align-items: center; gap: 0.4rem; }
+.on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.photo { position: relative; aspect-ratio: 1 / 1.02; overflow: hidden; display: grid; place-items: center; background: linear-gradient(150deg, var(--bg-2), var(--bg-3)); }
+.photoImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform 0.8s var(--ease-out); }
+.idcard:hover .photoImg { transform: scale(1.035); }
+.monogram {
+  font-family: var(--font-mono); font-weight: 700; font-size: clamp(3.5rem, 2.6rem + 3vw, 5.5rem); letter-spacing: -0.03em;
+  background: linear-gradient(140deg, var(--accent-bright), var(--accent-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: transform 0.8s var(--ease-out);
+}
+.idcard:hover .monogram { transform: scale(1.035); }
+.photoGrid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(to right, var(--line-soft) 1px, transparent 1px), linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+  background-size: 24px 24px; opacity: 0.6;
+}
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, var(--photo-fade) 100%); }
+.scan { position: absolute; left: 0; right: 0; top: -20%; height: 18%; z-index: 2; background: linear-gradient(180deg, transparent, var(--accent-a20), transparent); opacity: 0; pointer-events: none; }
+.idcard:hover .scan { animation: scan 1.4s var(--ease-in-out); }
+@keyframes scan { 0% { top: -20%; opacity: 1; } 100% { top: 110%; opacity: 0.6; } }
+.meta { display: grid; }
+.row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.72rem 1.1rem; border-top: 1px solid var(--line-soft); font-family: var(--font-mono); font-size: 0.72rem; transition: background var(--dur-2) var(--ease-out); }
+.row:hover { background: var(--surface); }
+.k { color: var(--ink-faint); text-transform: lowercase; transition: color var(--dur-2) var(--ease-out); }
+.row:hover .k { color: var(--accent); }
+.v { color: var(--ink-soft); text-align: right; }
+.vAcc { color: var(--accent); }
+
+/* manifesto */
+.leadBig { font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2rem); line-height: 1.32; letter-spacing: -0.02em; color: var(--ink); font-weight: 500; max-width: 26ch; margin-bottom: 1.6rem; }
+.dim { color: var(--ink-faint); }
+.body p { color: var(--ink-muted); max-width: 58ch; margin-bottom: 1.15rem; }
+.hl { color: var(--ink-soft); font-weight: 500; }
+
+.principles {
+  margin-top: 2.7rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line);
+}
+.principle { position: relative; min-height: 154px; padding: 1.25rem 1.1rem 1.15rem; border-right: 1px solid var(--line); overflow: hidden; transition: background var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out); }
+.principle:last-child { border-right: 0; }
+.principle::before {
+  content: ""; position: absolute; left: 1.1rem; right: 1.1rem; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0; transform: translateX(-35%); transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-4) var(--ease-out);
+}
+.principle:hover { background: var(--surface); transform: translateY(-2px); }
+.principle:hover::before { opacity: 1; transform: translateX(0); }
+.principleN { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; color: var(--accent); opacity: 0.9; transition: text-shadow var(--dur-3) var(--ease-out), opacity var(--dur-3) var(--ease-out); }
+.principle:hover .principleN { opacity: 1; text-shadow: 0 0 14px var(--accent-a40); }
+.principle h3 { margin-top: 2.2rem; font-size: 1.02rem; letter-spacing: -0.01em; }
+.principle p { margin: 0.55rem 0 0; color: var(--ink-muted); font-size: 0.85rem; line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .idcard { position: static; max-width: 440px; }
+  .principles { grid-template-columns: 1fr; }
+  .principle { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .principle:last-child { border-bottom: 0; }
+  .principle h3 { margin-top: 1.4rem; }
+}

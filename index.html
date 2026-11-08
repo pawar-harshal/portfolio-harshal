@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="description" content="Harshal Pawar — Full Stack Developer building secure, AI-powered web platforms with React, FastAPI, and LLM/RAG integrations." />
+    <title>Harshal Pawar | Full Stack Developer</title>
+  </head>
+  <body class="is-loading">
+    <script>
+      // Set data-theme before first paint so there's no light->dark
+      // flash on load — useTheme's getInitialTheme() reads the same
+      // attribute on mount, this just makes the very first paint agree.
+      // Defaults to dark (this design reads best dark-first), unlike a
+      // prefers-color-scheme guess, so the terminal aesthetic is what
+      // a first-time visitor sees.
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

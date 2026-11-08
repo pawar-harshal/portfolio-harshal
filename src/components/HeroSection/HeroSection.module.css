@@ -1,0 +1,143 @@
+.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding-top: 6.5rem; padding-bottom: 3.5rem; overflow: hidden; }
+.canvas {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: 1;
+  mask-image: radial-gradient(130% 110% at 62% 42%, #000 40%, transparent 97%);
+  -webkit-mask-image: radial-gradient(130% 110% at 62% 42%, #000 40%, transparent 97%);
+}
+.inner { position: relative; z-index: 1; width: 100%; }
+.grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; }
+
+.eyebrow { margin-bottom: clamp(1.4rem, 1rem + 1vw, 2rem); }
+.eyebrow .reg { color: var(--accent); }
+
+.title { margin-bottom: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); }
+.line {
+  display: block; font-family: var(--font-mono); font-size: var(--fs-display);
+  font-weight: 700; line-height: 0.96; letter-spacing: -0.045em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.lineFill { color: var(--ink); }
+.lineGrad {
+  background: linear-gradient(110deg, var(--ink) 15%, var(--accent-bright) 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.blink {
+  display: inline-block; width: 0.42em; height: 0.78em; margin-left: 0.12em;
+  background: var(--accent); vertical-align: baseline; translate: 0 0.08em;
+  animation: caret 1.05s steps(1) 2.4s infinite; opacity: 0; animation-fill-mode: forwards;
+}
+.isIn .blink { opacity: 1; }
+@keyframes caret { 50% { opacity: 0; } }
+
+.lead { max-width: 44ch; margin-bottom: clamp(1.8rem, 1.2rem + 1.4vw, 2.5rem); opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out) 0.9s, transform 0.7s var(--ease-out) 0.9s; }
+.isIn .lead { opacity: 1; transform: none; }
+.lead .em { color: var(--ink); font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: clamp(2.2rem, 1.4rem + 2.6vw, 4rem); opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out) 1.02s, transform 0.7s var(--ease-out) 1.02s; }
+.isIn .actions { opacity: 1; transform: none; }
+
+.statusStrip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(1.2rem, 0.5rem + 2vw, 2.6rem);
+  padding-top: clamp(1.2rem, 0.8rem + 1vw, 1.7rem); border-top: 1px solid var(--line);
+  opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out) 1.14s, transform 0.7s var(--ease-out) 1.14s;
+}
+.isIn .statusStrip { opacity: 1; transform: none; }
+.stat { display: flex; align-items: center; gap: 0.55rem; padding-block: 0.6rem; }
+.statK { font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); }
+.statV { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-soft); font-weight: 500; letter-spacing: 0.01em; }
+.statLive { color: var(--accent); display: inline-flex; align-items: center; gap: 0.45rem; }
+.pulseDot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px var(--accent); animation: pulse 2.4s var(--ease-in-out) infinite; }
+@keyframes pulse { 0%,100%{ opacity: 1; } 50%{ opacity: 0.35; } }
+.stat + .stat { border-left: 1px solid var(--line); padding-left: clamp(1.2rem, 0.5rem + 2vw, 2.6rem); }
+
+.scrollCue { position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; opacity: 0; transition: opacity 0.8s var(--ease-out) 1.5s; }
+.isIn .scrollCue { opacity: 1; }
+.scrollTxt { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); }
+.rail { width: 1px; height: 40px; background: var(--line-strong); position: relative; overflow: hidden; }
+.rail::after { content:""; position: absolute; top: -50%; left: 0; width: 100%; height: 50%; background: var(--accent); animation: railrun 1.8s var(--ease-in-out) infinite; }
+@keyframes railrun { 0%{ top: -50%; } 100%{ top: 100%; } }
+
+/* git commit graph (hero art) — SVG sub-elements use literal
+ * (:global) classnames so the markup below can mirror the
+ * reference's g-* structure one-to-one. */
+.graph { position: relative; display: flex; justify-content: center; }
+.git { width: min(420px, 100%); height: auto; overflow: visible; }
+.git :global(.g-line) { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.git :global(.g-main) { stroke: var(--line-strong); stroke-width: 2; transition: stroke-dashoffset 1.3s var(--ease-in-out) 0.25s; }
+.git :global(.g-branch) { stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 6px var(--accent-a40)); transition: stroke-dashoffset 1.5s var(--ease-in-out) 0.85s, filter 0.6s var(--ease-out); }
+.isIn .git :global(.g-line) { stroke-dashoffset: 0; }
+.git :global(.g-c) {
+  fill: var(--bg-2); stroke-width: 2; transform-box: fill-box; transform-origin: center; transform: scale(0);
+  transition: transform 0.5s var(--ease-spring) var(--gd, 0s), r 0.32s var(--ease-spring),
+              filter 0.3s var(--ease-out), stroke 0.3s var(--ease-out), stroke-width 0.3s var(--ease-out);
+}
+.git :global(.g-c--main) { stroke: var(--ink-muted); }
+.git :global(.g-c--acc) { stroke: var(--accent); }
+.isIn .git :global(.g-c) { transform: scale(1); }
+.git :global(.g-c.d1) { --gd: 0.5s; }
+.git :global(.g-c.d2) { --gd: 0.95s; }
+.git :global(.g-c.d3) { --gd: 1.35s; }
+.git :global(.g-c.d4) { --gd: 1.7s; }
+.git :global(.g-c.d5) { --gd: 2.05s; }
+.git :global(.g-c.d6) { --gd: 2.4s; }
+.git :global(.g-t) {
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.02em; fill: var(--ink-muted);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity 0.5s var(--ease-out) var(--gt, 0s), transform 0.5s var(--ease-out) var(--gt, 0s), fill 0.25s var(--ease-out);
+}
+.git :global(.g-t--acc) { fill: var(--accent); }
+.git :global(.g-t--dim) { fill: var(--ink-faint); }
+.isIn .git :global(.g-t) { opacity: 1; transform: none; }
+.git :global(.g-t.d1) { --gt: 0.62s; }
+.git :global(.g-t.d2) { --gt: 1.05s; }
+.git :global(.g-t.d3) { --gt: 1.45s; }
+.git :global(.g-t.d4) { --gt: 1.8s; }
+.git :global(.g-t.d5) { --gt: 2.15s; }
+.git :global(.g-t.d6) { --gt: 2.5s; }
+.git :global(.g-tag) { opacity: 0; transform: translateY(6px); transform-box: fill-box; transition: opacity 0.55s var(--ease-out) 2.35s, transform 0.55s var(--ease-spring) 2.35s; }
+.isIn .git :global(.g-tag) { opacity: 1; transform: none; }
+.git :global(.g-tag) :global(rect) { fill: var(--accent); transition: fill 0.25s var(--ease-out), filter 0.3s var(--ease-out); }
+.git :global(.g-tag) :global(text) { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; fill: var(--accent-ink); }
+.git :global(.g-ring) { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.isIn .git :global(.g-ring) { animation: gring 2.6s var(--ease-out) 2.5s infinite; }
+@keyframes gring { 0% { transform: scale(0.5); opacity: 0.9; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+.git :global(.g-hit) { fill: transparent; pointer-events: all; }
+.git :global(.g-commit):hover :global(.g-c) { r: 10.5; stroke-width: 2.5; filter: drop-shadow(0 0 9px var(--accent-a40)); }
+.git :global(.g-commit):hover :global(.g-c--main) { stroke: var(--accent); }
+.git :global(.g-commit):hover :global(.g-t) { fill: var(--ink); }
+.git :global(.g-commit):hover :global(.g-t--acc) { fill: var(--accent-bright); }
+.git :global(.g-commit):hover :global(.g-t--dim) { fill: var(--ink-soft); }
+.graph:hover :global(.g-branch) { filter: drop-shadow(0 0 12px var(--accent-a40)); }
+.git :global(.g-tag__in) { transition: transform 0.35s var(--ease-spring); }
+.git :global(.g-head):hover :global(.g-tag__in) { transform: translateY(-3px); }
+.git :global(.g-head):hover :global(.g-tag) :global(rect) { fill: var(--accent-bright); filter: drop-shadow(0 0 12px var(--accent-a40)); }
+.git :global(.g-flow) {
+  fill: none; stroke: var(--accent-bright); stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 0.085 1; stroke-dashoffset: 0.085; opacity: 0;
+  filter: drop-shadow(0 0 7px var(--accent));
+}
+.isIn .git :global(.g-flow) { animation: gitflow 7.5s linear 4.2s infinite; }
+@keyframes gitflow {
+  0%        { stroke-dashoffset: 0.085; opacity: 0; }
+  4%        { opacity: 0.95; }
+  30%       { opacity: 0.95; }
+  38%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead, .actions, .statusStrip { opacity: 1 !important; transform: none !important; }
+  .git :global(.g-line) { stroke-dashoffset: 0 !important; }
+  .git :global(.g-c) { transform: scale(1) !important; }
+  .git :global(.g-t), .git :global(.g-tag) { opacity: 1 !important; transform: none !important; }
+  .git :global(.g-flow) { animation: none !important; opacity: 0 !important; }
+}
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: 1fr; }
+  .graph { margin-top: 1.5rem; margin-bottom: 2.5rem; }
+  .git { width: min(340px, 86vw); }
+  .line { white-space: normal; }
+}
+@media (max-width: 560px) {
+  .actions :global(.btnLg) { flex: 1; }
+  .stat + .stat { border-left: 0; padding-left: 0; }
+  .statusStrip { gap: 0 1.2rem; }
+}
