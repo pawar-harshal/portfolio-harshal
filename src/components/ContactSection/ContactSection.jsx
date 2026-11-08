@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { FaDownload, FaEye, FaCheck, FaCopy } from "react-icons/fa6";
 
 import styles from "./ContactSection.module.css";
-import config from "../../data/config";
 import profile from "../../data/profile";
 import useReveal from "../../hooks/useReveal";
 import useMagnetic from "../../hooks/useMagnetic";
@@ -88,11 +87,11 @@ function ContactSection() {
             </svg>
             LinkedIn
           </a>
-          <a className="btn btnGhost btnLg" href={config.resumeFile} download data-cursor="download">
+          <a className="btn btnGhost btnLg" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" data-cursor="download">
             <FaDownload className="btn__ico" />
             Resume
           </a>
-          <a className="btn btnGhost btnLg" href={config.resumeFile} target="_blank" rel="noopener noreferrer" data-cursor="open">
+          <a className="btn btnGhost btnLg" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" data-cursor="open">
             <FaEye className="btn__ico" />
             View
           </a>

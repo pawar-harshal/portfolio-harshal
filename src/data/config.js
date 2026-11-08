@@ -29,7 +29,6 @@ const config = {
   },
 
   siteName: "Harshal Pawar",
-  resumeFile: "/resume/resume.pdf",
   themeStorageKey: "theme",
 
   copyrightText: `© ${new Date().getFullYear()}`,
