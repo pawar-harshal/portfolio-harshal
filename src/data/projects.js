@@ -36,6 +36,7 @@ const projects = [
     scope: "Personal",
     company: null,
     status: "shipped",
+    image: "/projects/mathrush.webp",
     github: "https://github.com/pawar-harshal/mathrush",
     // Hosted on a Google Cloud free-trial VM that stops on 5 Feb 2027.
     // After that date remove this `live` line (or swap it for a `video` demo link).
