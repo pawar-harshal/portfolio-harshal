@@ -28,6 +28,21 @@ const projects = [
     featured: true,
   },
   {
+    id: 12,
+    title: "MathRush — Real-Time Multiplayer Math Game",
+    description:
+      "A real-time multiplayer game where everyone in a room gets the same maths question and the first correct answer wins the round. Exactly one winner is picked even when many answers arrive at the same moment, across three backend servers behind Nginx — decided by a single atomic conditional update in PostgreSQL, so it holds no matter which server a player is connected to. Redis streams batch the saving of non-winning answers, Redis pub/sub carries live events between servers, and WebSockets push each round's result to every player.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Redis", "WebSockets", "React.js", "TypeScript", "Docker", "Nginx", "Google Cloud"],
+    scope: "Personal",
+    company: null,
+    status: "shipped",
+    github: "https://github.com/pawar-harshal/mathrush",
+    // Hosted on a Google Cloud free-trial VM that stops on 5 Feb 2027.
+    // After that date remove this `live` line (or swap it for a `video` demo link).
+    live: "https://mathrush.duckdns.org",
+    featured: true,
+  },
+  {
     id: 1,
     title: "AI-Powered Medico-Legal Workflow Platform",
     description:

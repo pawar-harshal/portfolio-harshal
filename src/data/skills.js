@@ -3,12 +3,12 @@
 // between yamlLines and stackCards (data-keys cross-highlight).
 
 export const yamlLines = [
-  { key: "languages", values: ["python", "java", "javascript"] },
+  { key: "languages", values: ["python", "java", "javascript", "typescript"] },
   { key: "frontend", values: ["react", "redux-toolkit", "vite", "html", "css", "tailwind", "bootstrap", "antd", "websockets"] },
-  { key: "backend", values: ["fastapi", "django", "spring-boot", "rest-apis", "mysql", "sqlalchemy"] },
+  { key: "backend", values: ["fastapi", "django", "spring-boot", "rest-apis", "mysql", "postgresql", "redis", "sqlalchemy"] },
   { key: "ai_ml", values: ["llm-integrations", "prompt-engineering", "rag", "ai-workflow-automation", "qdrant"] },
   { key: "platform", values: ["auth-and-rbac", "microservices"] },
-  { key: "tools", values: ["docker", "rabbitmq", "svn", "git", "postman", "linux"] },
+  { key: "tools", values: ["docker", "nginx", "rabbitmq", "svn", "git", "postman", "linux"] },
   { key: "docs", values: ["srs", "hld", "lld", "draw.io"] },
 ];
 
@@ -27,7 +27,7 @@ export const stackCards = [
   {
     k: "run",
     title: "Backend & Data",
-    desc: "FastAPI, Django, Spring Boot, MySQL, SQLAlchemy",
+    desc: "FastAPI, Django, Spring Boot, MySQL, PostgreSQL, Redis, SQLAlchemy",
     keys: ["backend"],
   },
   {
@@ -39,7 +39,7 @@ export const stackCards = [
   {
     k: "doc",
     title: "Tools & Docs",
-    desc: "Docker, RabbitMQ, Git/SVN, Postman, SRS/HLD/LLD, draw.io",
+    desc: "Docker, Nginx, RabbitMQ, Git/SVN, Postman, SRS/HLD/LLD, draw.io",
     keys: ["tools", "docs"],
   },
 ];
